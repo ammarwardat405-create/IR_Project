@@ -1,0 +1,121 @@
+{
+  "document_id": "D5",
+  "document_excerpt": "Guam lies between 13.2°N and 13.7°N and between 144.6°E and 145.0°E, and has an area of 212 square miles (549 km2), making it the 32nd largest island of the United States. It is the southernmost and largest island",
+  "query": "the island of Guam",
+  "retain_stopwords": {
+    "document": [
+      "guam",
+      "li",
+      "between",
+      "13",
+      "2",
+      "n",
+      "and",
+      "13",
+      "7",
+      "n",
+      "and",
+      "between",
+      "144",
+      "6",
+      "e",
+      "and",
+      "145",
+      "0",
+      "e",
+      "and",
+      "has",
+      "an",
+      "area",
+      "of",
+      "212",
+      "square",
+      "mil",
+      "549",
+      "km2",
+      "mak",
+      "it",
+      "the",
+      "32nd",
+      "largest",
+      "island",
+      "of",
+      "the",
+      "unit",
+      "stat",
+      "it",
+      "is",
+      "the",
+      "southernmost",
+      "and",
+      "largest",
+      "island"
+    ],
+    "query": [
+      "the",
+      "island",
+      "of",
+      "guam"
+    ]
+  },
+  "remove_stopwords": {
+    "document": [
+      "guam",
+      "li",
+      "between",
+      "13",
+      "2",
+      "n",
+      "13",
+      "7",
+      "n",
+      "between",
+      "144",
+      "6",
+      "e",
+      "145",
+      "0",
+      "e",
+      "area",
+      "212",
+      "square",
+      "mil",
+      "549",
+      "km2",
+      "mak",
+      "32nd",
+      "largest",
+      "island",
+      "unit",
+      "stat",
+      "southernmost",
+      "largest",
+      "island"
+    ],
+    "query": [
+      "island",
+      "guam"
+    ]
+  },
+  "matching_terms": {
+    "retain_stopwords": [
+      "guam",
+      "island",
+      "of",
+      "the"
+    ],
+    "remove_stopwords": [
+      "guam",
+      "island"
+    ]
+  },
+  "explanation": "Removing frequent function words reduces vocabulary noise for ranked matching. Both document and query use identical stemming. For exact phrases, retain all normalized surface tokens and their zero-based original positions; do not renumber filtered tokens.",
+  "index_source": "interim positional index from actual Phase 1 documents",
+  "compression": {
+    "original_bytes": 660981,
+    "compressed_bytes": 211032,
+    "compression_ratio": 3.1321363584669624,
+    "space_saving_percent": 68.0729098113259,
+    "lossless_verified": true
+  }
+}

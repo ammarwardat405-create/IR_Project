@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR Search Engine</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="header-inner"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><div><strong>IR Search Engine</strong><small>Team 15 · Information Retrieval (902333)</small></div></div><nav aria-label="Main navigation"><button class="tab active" data-tab="search" aria-selected="true">Search</button><button class="tab" data-tab="evaluation" aria-selected="false">Evaluation</button></nav></div></header>
+<main>
+<div class="demo" id="demo" hidden><span>Demo corpus</span> · Temporary documents and relevance judgments. Replace with your Phase 1 data before submission.</div>
+<section id="search-panel">
+<div class="intro"><h1>Educational passage search</h1><p>Search 500 indexed passages from the Phase 1 SQuAD collection.</p></div>
+<form id="search-form" class="panel search-form">
+<label for="query">Search query</label>
+<div class="search-row"><input id="query" placeholder="e.g. guam geography" autocomplete="off" maxlength="500"><button class="primary" type="submit">Search</button></div>
+<div class="options"><div><label for="mode">Search mode</label><select id="mode"><option value="ranked">Ranked (TF-IDF / cosine)</option><option value="boolean">Boolean search</option><option value="phrase">Exact phrase</option><option value="wildcard">Trailing wildcard</option></select></div><div><label for="top-k">Top K</label><select id="top-k"><option>5</option><option>10</option><option>20</option></select></div><label class="toggle"><input type="checkbox" id="expand"><span>Query reformulation</span></label></div>
+<div class="hint" id="hint">Rank results by cosine similarity. Try <button type="button" class="example" data-query="guam geography">guam geography</button>.</div>
+</form>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="results" class="results"><div class="empty"><div class="empty-icon">⌕</div><h2>Ready to search</h2><p>Enter a query and choose a search mode.</p></div></div>
+</section>
+<section id="evaluation-panel" hidden>
+<div class="intro"><h1>Retrieval evaluation</h1><p>Compare original and reformulated queries at a fixed cutoff of five results. Recall and F1 are pool-based.</p></div>
+<div class="demo" id="eval-draft">Preliminary AI-assisted judgments · for team review before submission.</div><div id="evaluation-content" aria-live="polite"></div>
+</section>
+</main>
+<footer>Information Retrieval · Phase 2 <span>Local Python application</span></footer>
+<script src="/app.js"></script>
+</body></html>
