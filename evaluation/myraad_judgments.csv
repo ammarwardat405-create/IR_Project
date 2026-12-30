@@ -1,0 +1,9 @@
+query_id,doc_id,relevance
+Q1,D1,1
+Q1,D2,0
+Q2,D2,1
+Q2,D1,0
+Q3,D4,1
+Q4,D11,1
+Q5,D3,1
+Q5,D5,1
