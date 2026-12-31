@@ -84,7 +84,6 @@ def make_unique_titles(titles: list[str]) -> list[str]:
             result.append(title)
         else:
             result.append(f"{title} (Passage {counts[title]})")
-
     return result
 
 
@@ -108,10 +107,8 @@ def main():
             f"Columns found in file: {list(data.columns)}"
         )
 
-    # Keep the required fields and preserve original content.
     data = data[required_columns].copy()
 
-    # Normalize missing values and surrounding/repeated whitespace.
     for column in required_columns:
         data[column] = data[column].fillna("").astype(str).str.strip()
 
@@ -121,14 +118,12 @@ def main():
 
     rows_before = len(data)
 
-    # Remove exact duplicate records.
     data = data.drop_duplicates(
         subset=[ID_COLUMN, TITLE_COLUMN, TEXT_COLUMN],
         keep="first",
     ).copy()
     duplicates_removed = rows_before - len(data)
 
-    # Remove records missing a usable ID, title, or body text.
     before_missing_filter = len(data)
     data = data[
         (data[ID_COLUMN] != "") &
@@ -137,14 +132,11 @@ def main():
     ].copy()
     empty_records_removed = before_missing_filter - len(data)
 
-    # Ensure unique IDs.
     data[ID_COLUMN] = make_unique_ids(data[ID_COLUMN].tolist())
 
-    # Preserve original title and create unique display titles.
     data["original_title"] = data[TITLE_COLUMN]
     data[TITLE_COLUMN] = make_unique_titles(data[TITLE_COLUMN].tolist())
 
-    # Process every document.
     all_tokens = []
     all_processed_terms = []
 
@@ -153,7 +145,6 @@ def main():
         all_tokens.append(tokens)
         all_processed_terms.append(processed_terms)
 
-    # Keep token lists as JSON strings so they remain readable in CSV.
     data["tokens"] = [json.dumps(items, ensure_ascii=False) for items in all_tokens]
     data["processed_tokens"] = [
         json.dumps(items, ensure_ascii=False) for items in all_processed_terms
@@ -161,12 +152,10 @@ def main():
     data["processed_text"] = [" ".join(items) for items in all_processed_terms]
     data["token_count"] = [len(items) for items in all_processed_terms]
 
-    # Remove records that contain no searchable terms after preprocessing.
     before_processed_filter = len(data)
     data = data[data["processed_text"].str.strip() != ""].copy()
     empty_after_preprocessing = before_processed_filter - len(data)
 
-    # Organize columns for the next project stages.
     output_columns = [
         ID_COLUMN,
         TITLE_COLUMN,
@@ -181,7 +170,6 @@ def main():
 
     data.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
 
-    # Show one before/after example for the project demonstration.
     print("\n--- Project 15: Dataset Preparation Report ---")
     print(f"Input records: {rows_before}")
     print(f"Exact duplicate records removed: {duplicates_removed}")

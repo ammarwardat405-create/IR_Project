@@ -1,0 +1,6 @@
+﻿query_id,original_query,added_terms,revised_query,relevant_docs,baseline_top5,reformulated_top5,base_P@5,ref_P@5,base_R@5,ref_R@5,base_F1@5,ref_F1@5
+Q1,coalition governments politics,"party, nanj, nigerian",coalition governments politics party nanj nigerian,D1,"D1, D214, D82, D40, D448","D1, D82, D214, D89, D462",0.2,0.2,1.0,1.0,0.3333,0.3333
+Q2,Antarctica environmental impact,"antarctic, ozone, factory",Antarctica environmental impact antarctic ozone factory,D2,"D2, D373, D83, D277, D289","D373, D83, D2, D277, D289",0.2,0.2,1.0,1.0,0.3333,0.3333
+Q3,Hellenistic art realism,"architecture, kathmandu, treasure",Hellenistic art realism architecture kathmandu treasure,D4,"D4, D323, D146, D285, D167","D323, D4, D146, D417, D156",0.2,0.2,1.0,1.0,0.3333,0.3333
+Q4,stress memory impairment,"cache, design, exposure",stress memory impairment cache design exposure,D11,"D11, D182, D450, D348, D100","D11, D182, D450, D361, D348",0.2,0.2,1.0,1.0,0.3333,0.3333
+Q5,Guam US territory geography,"island, elsewhere, ireland",Guam US territory geography island elsewhere ireland,"D3, D5","D3, D5, D424, D173, D484","D3, D424, D5, D135, D173",0.4,0.4,1.0,1.0,0.5714,0.5714
