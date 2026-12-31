@@ -30,6 +30,11 @@ try:
 except ImportError:
     RankedSearch = None
 
+try:
+    from query_parser import run_advanced_query
+except ImportError:
+    run_advanced_query = None
+
 
 def resolve_documents_csv() -> Path | None:
     """يبحث عن ملف documents.csv في المسارات المحتملة أو يولّده عبر preprocessing إذا أمكن."""
@@ -143,56 +148,26 @@ def handle_ranked_menu(ranked_engine) -> None:
         print(f"{rank}. doc_id={item['doc_id']} | title={item['title']} | score={item['score']:.4f}")
 
 
+def handle_advanced_menu(csv_path: Path | None) -> None:
+    """قائمة البحث المتقدم (Phrase / Field / Edge Cases - Step 2)."""
+    if run_advanced_query is None:
+        print("[تنبيه] وحدة query_parser غير متوفرة.")
+        return
+    if not csv_path or not csv_path.exists():
+        print("[تنبيه] ملف documents.csv غير متوفر.")
+        return
+
+    print("\n--- البحث المتقدم (Step 2) ---")
+    raw_query = input('أدخل الاستعلام (مثال: "coalition governments" أو title:antarctica): ').strip()
+    out = run_advanced_query(raw_query, csv_path)
+    if out.get("error"):
+        print(f"[خطأ] {out['error']}")
+        return
+
+    results = out.get("results", [])
+    print(f"الوضع: {out['mode']} | عدد النتائج: {len(results)}")
+    print("المستندات:", ", ".join(results) if results else "لا توجد مستندات مطابقة.")
+
+
 def main() -> None:
-    print("=== نظام استرجاع المعلومات — نقطة الربط والتشغيل (main.py) ===")
-    csv_path = resolve_documents_csv()
-    if csv_path:
-        print(f"تم تحميل ملف البيانات: {csv_path}")
-    else:
-        print("[تنبيه] لم يتم العثور على documents.csv بعد.")
-
-    corpus, inverted_index, all_docs, report, ranked_engine = prepare_system(csv_path)
-    print(f"عدد المستندات: {len(corpus)} | عدد المصطلحات المفهرسة: {len(inverted_index)}")
-    if report:
-        print(
-            f"حالة التحقق من الفهرس: {'صحيح (Valid)' if report.get('is_valid') else 'يوجد ملاحظات'} "
-            f"(missing={report.get('missing_terms_count')}, mismatched={report.get('mismatched_postings_count')})"
-        )
-
-    while True:
-        print("\nاختر العملية:")
-        print("1. بحث بولياني (Boolean Search: AND / OR / NOT)")
-        print("2. بحث مرتّب (Ranked Search: TF-IDF + Cosine Similarity)")
-        print("3. عرض أكثر المصطلحات ظهوراً (Top Terms by DF)")
-        print("4. إعادة تشغيل المعالجة المسبقة وتحديث الفهرس")
-        print("0. خروج")
-
-        choice = input("رقم الخيار: ").strip()
-        if choice == "1":
-            handle_boolean_menu(inverted_index, all_docs)
-        elif choice == "2":
-            handle_ranked_menu(ranked_engine)
-        elif choice == "3":
-            if inverted_index and inspect_top_terms:
-                print("\n--- أكثر المصطلحات ظهوراً ---")
-                for term, df in inspect_top_terms(inverted_index, n=10):
-                    print(f"{term}: {df} docs")
-            else:
-                print("[تنبيه] الفهرس غير متوفر.")
-        elif choice == "4":
-            if preprocessing and hasattr(preprocessing, "main"):
-                preprocessing.main()
-                csv_path = resolve_documents_csv()
-                corpus, inverted_index, all_docs, report, ranked_engine = prepare_system(csv_path)
-                print("تم تحديث البيانات والفهرس بنجاح.")
-            else:
-                print("[تنبيه] وحدة preprocessing غير متوفرة.")
-        elif choice == "0":
-            print("تم إنهاء البرنامج.")
-            break
-        else:
-            print("[تنبيه] خيار غير صحيح، حاول مرة أخرى.")
-
-
-if __name__ == "__main__":
-    main()
+    print("=== نظام استرجاع المعلومات — نقطة الربط والتش
