@@ -1,0 +1,30 @@
+query_id,doc_id,relevant,reason
+Q1,D373,0,Climate and ozone rather than tourism
+Q1,D2,1,Visitor effects and Antarctic tourism regulation
+Q1,D408,0,Florida tourism
+Q1,D367,0,Norfolk Island tourism
+Q1,D184,0,Rural pubs and travellers
+Q2,D3,0,Guam political status rather than physical geography
+Q2,D5,1,Guam location area terrain and geology
+Q2,D367,0,Norfolk Island
+Q2,D144,0,Cyprus geography
+Q2,D136,0,Marshall Islands political relations
+Q3,D450,0,Computer product design
+Q3,D361,0,Console design
+Q3,D286,0,Boston administrative neighborhoods
+Q3,D193,1,Classical and neoclassical building designs
+Q3,D141,0,Computer architecture
+Q3,D10,0,University expansion rather than building design choices
+Q3,D155,1,Meeting-house decor and pulpit design
+Q3,D317,1,Palace architectural style and structure
+Q4,D201,0,Computing plain text encoding
+Q4,D463,1,Translation conveys cultural knowledge and changes language
+Q4,D346,0,Unicode line endings
+Q4,D442,1,Translation of scholarly texts enables knowledge transfer
+Q4,D192,1,Translation strategies and cross-cultural literary meaning
+Q5,D126,0,Battery replacement
+Q5,D158,1,Music selection interface and player patents
+Q5,D486,0,Game theory
+Q5,D84,0,Battery replacement recall
+Q5,D73,0,LaserDisc playback rather than iPod
+Q5,D477,0,Compact disc market rather than iPod

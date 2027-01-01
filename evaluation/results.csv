@@ -1,0 +1,11 @@
+query_id,run,query,top_5_document_ids,precision_at_5,pool_recall_at_5,pool_f1_at_5
+Q1,baseline,antarctica tourism,D373 D2 D408 D367,0.2,1.0,0.33333333333333337
+Q1,reformulated,antarctica tourism visitors travel,D2 D373 D408 D184 D367,0.2,1.0,0.33333333333333337
+Q2,baseline,guam geography,D3 D5,0.2,1.0,0.33333333333333337
+Q2,reformulated,guam geography island location,D3 D5 D367 D144 D136,0.2,1.0,0.33333333333333337
+Q3,baseline,architecture design,D450 D361 D286 D193 D141,0.2,0.3333333333333333,0.25
+Q3,reformulated,architecture design building structure,D10 D155 D450 D317 D361,0.4,0.6666666666666666,0.5
+Q4,baseline,translation language,,0.0,0.0,0
+Q4,reformulated,translation language linguistic text,D201 D463 D346 D442 D192,0.6,1.0,0.7499999999999999
+Q5,baseline,ipod music player,D126 D158 D486 D84 D73,0.2,1.0,0.33333333333333337
+Q5,reformulated,ipod music player audio device,D126 D477 D158 D486 D84,0.2,1.0,0.33333333333333337

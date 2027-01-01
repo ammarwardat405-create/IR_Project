@@ -37,7 +37,7 @@ def load_processed_corpus(filepath: str | Path) -> dict[str, list[str]]:
                 corpus[str(doc_id)] = tokens
 
     elif path.suffix.lower() == ".csv":
-        with path.open("r", encoding="utf-8", newline="") as f:
+        with path.open("r", encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
             for idx, row in enumerate(reader):
                 doc_id = str(row.get("doc_id") or row.get("id") or idx)
