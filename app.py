@@ -1,3 +1,6 @@
+# Contributor: Yanal (yanal04)
+# Team 15 - Phase 2
+# Contribution: Web Interface and Compression
 """Local Python web application. Run: python app.py"""
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
