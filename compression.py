@@ -1,3 +1,6 @@
+# Contributor: Yanal (yanal04)
+# Team 15 - Phase 2
+# Contribution: Step 4 - Index Compression using GZIP
 """Step 4: controlled preprocessing comparison and lossless positional-index compression."""
 import argparse
 import csv
